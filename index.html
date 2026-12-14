@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ZihanJualMiee - Toko Mie Online</title>
+  <title>ZihanJualMiee | Toko Mie Online</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -12,173 +12,181 @@
         extend: {
           colors: {
             mie: {
-              red: '#D93624',
-              orange: '#FF8C32',
-              yellow: '#FFD166',
-              cream: '#FFF8EB',
-              dark: '#39251D'
+              red: "#D93624",
+              orange: "#F58A32",
+              yellow: "#FFD166",
+              cream: "#FFF8EB",
+              dark: "#39251D"
             }
           }
         }
       }
-    }
+    };
   </script>
+  <style>
+    body { background: #FFF8EB; }
+    .product-card {
+      transition: transform .25s ease, box-shadow .25s ease;
+    }
+    .product-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 30px #9a34121c;
+    }
+    .package-image {
+      height: 205px;
+      width: 100%;
+      object-fit: contain;
+      background: linear-gradient(135deg,#fff0d7,#fff9ed);
+    }
+    .no-photo {
+      height: 205px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 76px;
+      background: linear-gradient(135deg,#fff0d7,#fff9ed);
+    }
+  </style>
 </head>
 
-<body class="bg-mie-cream text-mie-dark antialiased min-h-screen flex flex-col">
+<body class="min-h-screen flex flex-col text-mie-dark antialiased">
 
   <!-- NAVBAR -->
   <header class="bg-white border-b border-orange-100 sticky top-0 z-20 shadow-sm">
-    <div class="max-w-6xl mx-auto px-4 py-3.5 flex justify-between items-center">
-      <div class="flex items-center space-x-2">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex justify-between items-center">
+      <a href="#" class="flex items-center gap-2">
         <span class="text-3xl">🍜</span>
-        <h1 class="text-xl md:text-2xl font-extrabold text-mie-red tracking-tight">
+        <span class="text-xl md:text-2xl font-extrabold text-mie-red">
           Zihan<span class="text-mie-orange">JualMiee</span>
-        </h1>
-      </div>
+        </span>
+      </a>
 
       <button onclick="toggleCart()"
-        class="relative p-3 bg-orange-50 text-mie-red rounded-full hover:bg-orange-100 transition">
+        class="relative p-3 bg-orange-50 text-mie-red rounded-full hover:bg-orange-100">
         🛒
         <span id="cart-count"
-          class="absolute -top-1 -right-1 bg-mie-red text-white text-xs font-bold rounded-full w-5 h-5 flex items-center justify-center">
-          0
-        </span>
+          class="absolute -top-1 -right-1 bg-mie-red text-white text-xs font-bold rounded-full w-5 h-5 flex items-center justify-center">0</span>
       </button>
     </div>
   </header>
 
-  <!-- BANNER -->
-  <main class="max-w-6xl mx-auto px-4 py-8 flex-1 w-full">
+  <main class="max-w-6xl mx-auto px-4 py-7 flex-1 w-full">
 
-    <div class="relative overflow-hidden bg-gradient-to-r from-mie-red via-orange-600 to-mie-orange rounded-3xl p-7 md:p-12 text-white mb-8 shadow-xl">
+    <!-- BANNER -->
+    <section class="relative overflow-hidden rounded-3xl p-7 md:p-12 mb-8 text-white shadow-xl bg-gradient-to-r from-red-700 via-mie-red to-orange-500">
+      <div class="absolute -right-3 -top-8 text-[150px] opacity-20 rotate-12">🍜</div>
+      <div class="absolute right-28 bottom-0 text-6xl opacity-20">🌶️</div>
 
-      <div class="absolute -right-5 -top-10 text-9xl opacity-20 rotate-12">
-        🍜
-      </div>
-
-      <div class="absolute right-24 bottom-0 text-6xl opacity-20">
-        🌶️
-      </div>
-
-      <div class="relative z-10 max-w-xl">
+      <div class="relative max-w-2xl">
         <span class="inline-block bg-white/20 px-4 py-1 rounded-full text-xs font-bold mb-4">
-          WELCOME TO ZIHANJUALMIEE
+          SELAMAT DATANG DI TOKO KAMI
         </span>
 
-        <h2 class="text-3xl md:text-5xl font-extrabold mb-3 leading-tight">
-          Nikmati Mie Favoritmu Setiap Hari! 🍜
-        </h2>
+        <h1 class="text-3xl md:text-5xl font-extrabold leading-tight mb-3">
+          Mie Favoritmu, <span class="text-yellow-200">Ada di Sini!</span> 🍜
+        </h1>
 
-        <p class="text-orange-50 text-sm md:text-base max-w-lg leading-relaxed">
-          Aneka mie instan dengan berbagai rasa dan harga bersahabat.
-          Belanja mudah, praktis, dan langsung terhubung ke WhatsApp!
+        <p class="text-orange-50 text-sm md:text-base leading-relaxed">
+          Temukan berbagai pilihan mie instan favorit dengan harga bersahabat.
+          Pilih produk, masukkan keranjang, lalu pesan langsung melalui WhatsApp.
         </p>
 
-        <a href="#product-grid"
-          class="inline-block mt-6 bg-white text-mie-red font-bold px-6 py-3 rounded-xl hover:bg-yellow-100 transition shadow-lg">
-          Lihat Produk 🛒
+        <a href="#katalog"
+          class="inline-block mt-6 bg-white text-mie-red font-bold px-6 py-3 rounded-xl hover:bg-yellow-100 transition">
+          Belanja Sekarang 🛒
         </a>
       </div>
-    </div>
+    </section>
 
     <!-- KEUNGGULAN -->
-    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-9">
-      <div class="bg-white p-5 rounded-2xl border border-orange-100 shadow-sm flex items-center gap-3">
+    <section class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-9">
+      <div class="bg-white border border-orange-100 rounded-2xl p-5 flex items-center gap-3">
         <span class="text-4xl">🍜</span>
         <div>
-          <h3 class="font-bold text-mie-red">Banyak Pilihan</h3>
-          <p class="text-xs text-gray-500">Beragam rasa mie favorit</p>
+          <b class="text-mie-red">Banyak Pilihan</b>
+          <p class="text-xs text-gray-500">Aneka merek dan rasa</p>
         </div>
       </div>
 
-      <div class="bg-white p-5 rounded-2xl border border-orange-100 shadow-sm flex items-center gap-3">
+      <div class="bg-white border border-orange-100 rounded-2xl p-5 flex items-center gap-3">
         <span class="text-4xl">💰</span>
         <div>
-          <h3 class="font-bold text-mie-red">Harga Hemat</h3>
-          <p class="text-xs text-gray-500">Ramah di kantong</p>
+          <b class="text-mie-red">Harga Bersahabat</b>
+          <p class="text-xs text-gray-500">Belanja lebih hemat</p>
         </div>
       </div>
 
-      <div class="bg-white p-5 rounded-2xl border border-orange-100 shadow-sm flex items-center gap-3">
-        <span class="text-4xl">📦</span>
+      <div class="bg-white border border-orange-100 rounded-2xl p-5 flex items-center gap-3">
+        <span class="text-4xl">📲</span>
         <div>
-          <h3 class="font-bold text-mie-red">Pesan Praktis</h3>
-          <p class="text-xs text-gray-500">Langsung melalui WhatsApp</p>
+          <b class="text-mie-red">Pesan Praktis</b>
+          <p class="text-xs text-gray-500">Checkout lewat WhatsApp</p>
         </div>
       </div>
-    </div>
+    </section>
 
-    <!-- JUDUL PRODUK -->
-    <div class="mb-6">
-      <h2 class="text-2xl md:text-3xl font-extrabold text-mie-red">
-        🍜 Katalog Produk Kami
-      </h2>
-      <p class="text-sm text-gray-500 mt-1">
-        Temukan mie kesukaanmu di ZihanJualMiee!
-      </p>
-    </div>
+    <!-- KATALOG -->
+    <section id="katalog">
+      <div class="mb-5">
+        <h2 class="text-2xl md:text-3xl font-extrabold text-mie-red">
+          🍜 Katalog Produk
+        </h2>
+        <p class="text-sm text-gray-500 mt-1">
+          Pilih mie kesukaanmu dari ZihanJualMiee.
+        </p>
+      </div>
 
-    <!-- PENCARIAN DAN FILTER -->
-    <div class="flex flex-col sm:flex-row gap-3 mb-6">
-      <input
-        id="search-input"
-        type="text"
-        oninput="renderProducts()"
-        placeholder="🔍 Cari nama mie favoritmu..."
-        class="w-full sm:flex-1 border border-orange-200 rounded-xl px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-orange-400 bg-white">
+      <div class="flex flex-col sm:flex-row gap-3 mb-6">
+        <input id="search-input" oninput="renderProducts()"
+          type="search" placeholder="🔍 Cari nama mie..."
+          class="flex-1 border border-orange-200 bg-white rounded-xl px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-orange-400">
 
-      <select id="category-filter"
-        onchange="renderProducts()"
-        class="border border-orange-200 rounded-xl px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-orange-400 bg-white">
-        <option value="Semua">Semua Kategori</option>
-        <option value="Goreng">Mie Goreng</option>
-        <option value="Kuah">Mie Kuah</option>
-        <option value="Pedas">Mie Pedas</option>
-        <option value="Sehat">Mie Sehat</option>
-        <option value="Korea">Mie Korea</option>
-      </select>
-    </div>
+        <select id="category-filter" onchange="renderProducts()"
+          class="border border-orange-200 bg-white rounded-xl px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-orange-400">
+          <option value="Semua">Semua Kategori</option>
+          <option value="Goreng">Goreng</option>
+          <option value="Kuah">Kuah</option>
+          <option value="Pedas">Pedas</option>
+          <option value="Sehat">Sehat</option>
+          <option value="Korea">Korea</option>
+        </select>
+      </div>
 
-    <!-- LOADING -->
-    <div id="product-loading" class="text-center py-16 text-orange-600">
-      <div class="inline-block animate-spin text-4xl mb-3">🍜</div>
-      <p class="font-semibold">Memuat katalog mie...</p>
-    </div>
+      <div id="product-loading" class="text-center py-14 text-mie-red">
+        <div class="text-4xl mb-2 animate-bounce">🍜</div>
+        <p class="font-semibold">Memuat katalog mie...</p>
+      </div>
 
-    <!-- PRODUK -->
-    <div id="product-grid"
-      class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 hidden">
-    </div>
+      <div id="load-error"
+        class="hidden mb-4 rounded-xl bg-yellow-50 border border-yellow-200 p-3 text-sm text-yellow-800">
+      </div>
 
+      <div id="product-grid"
+        class="hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      </div>
+    </section>
   </main>
 
   <!-- FOOTER -->
-  <footer class="bg-mie-dark py-8 text-center text-white mt-10">
+  <footer class="bg-mie-dark text-white text-center py-8 mt-10">
     <div class="text-4xl mb-2">🍜</div>
-
-    <h2 class="text-xl font-extrabold text-mie-yellow">
-      ZihanJualMiee
-    </h2>
-
+    <h2 class="text-xl font-extrabold text-mie-yellow">ZihanJualMiee</h2>
     <p class="text-sm text-orange-100 mt-2">
-      Teman terbaik untuk menikmati mie favoritmu!
+      Terima kasih sudah berbelanja di toko kami!
     </p>
 
     <div class="flex justify-center flex-wrap gap-3 mt-5">
-
-      <a href="https://wa.me/6287712764920"
-        target="_blank"
-        class="bg-green-600 hover:bg-green-700 px-4 py-2 rounded-xl text-sm font-semibold transition">
-        🟢 WhatsApp
+      <a href="https://wa.me/6287712764920" target="_blank"
+        rel="noopener"
+        class="bg-green-600 hover:bg-green-700 px-4 py-2 rounded-xl text-sm font-semibold">
+        🟢 WhatsApp: 087712764920
       </a>
 
       <a href="https://www.instagram.com/ZihanJualMiee_Ayobeliii/"
-        target="_blank"
-        class="bg-pink-600 hover:bg-pink-700 px-4 py-2 rounded-xl text-sm font-semibold transition">
+        target="_blank" rel="noopener"
+        class="bg-pink-600 hover:bg-pink-700 px-4 py-2 rounded-xl text-sm font-semibold">
         📸 Instagram
       </a>
-
     </div>
 
     <p class="mt-6 text-xs text-orange-200">
@@ -186,397 +194,358 @@
     </p>
   </footer>
 
-  <!-- MODAL KERANJANG -->
-  <div id="cart-modal"
-    class="fixed inset-0 bg-black/50 z-30 hidden justify-end">
-
+  <!-- KERANJANG -->
+  <div id="cart-modal" class="fixed inset-0 bg-black/50 z-30 hidden justify-end">
     <div class="bg-white w-full max-w-md h-full flex flex-col p-6 shadow-2xl overflow-y-auto">
 
       <div class="flex justify-between items-center pb-4 border-b border-orange-100">
-        <h4 class="text-lg font-extrabold text-mie-red">
-          🛒 Keranjang Belanja
-        </h4>
-
+        <h3 class="text-lg font-bold text-mie-red">🛒 Keranjang Belanja</h3>
         <button onclick="toggleCart()"
-          class="text-gray-400 hover:text-mie-red text-3xl font-bold">
-          &times;
-        </button>
+          class="text-gray-400 hover:text-mie-red text-3xl">&times;</button>
       </div>
 
-      <div id="cart-items"
-        class="flex-1 py-4 space-y-3 overflow-y-auto">
-      </div>
+      <div id="cart-items" class="flex-1 py-4 space-y-3"></div>
 
       <div class="border-t border-orange-100 pt-4 space-y-4">
-
-        <div class="flex justify-between text-lg font-bold text-mie-dark">
+        <div class="flex justify-between gap-3 text-lg font-bold">
           <span>Total Pembayaran:</span>
           <span id="cart-total" class="text-mie-red">Rp 0</span>
         </div>
 
-        <!-- FORM PEMBELI -->
-        <form id="checkout-form"
-          onsubmit="handleCheckout(event)"
-          class="space-y-3">
-
+        <form id="checkout-form" onsubmit="handleCheckout(event)" class="space-y-3">
           <div>
-            <label class="block text-xs font-semibold text-gray-600 mb-1">
-              Nama Lengkap Pembeli
-            </label>
-
-            <input type="text" id="cust-name" required
-              class="w-full border border-orange-200 rounded-lg px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-orange-400"
-              placeholder="Contoh: Budi Santoso">
+            <label class="block text-xs font-semibold text-gray-600 mb-1">Nama Lengkap Pembeli</label>
+            <input id="cust-name" required
+              class="w-full border rounded-lg px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-orange-400"
+              placeholder="Nama lengkap">
           </div>
 
           <div>
-            <label class="block text-xs font-semibold text-gray-600 mb-1">
-              Nomor WhatsApp Aktif
-            </label>
-
-            <input type="tel" id="cust-phone" required
-              class="w-full border border-orange-200 rounded-lg px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-orange-400"
+            <label class="block text-xs font-semibold text-gray-600 mb-1">Nomor WhatsApp Aktif</label>
+            <input id="cust-phone" type="tel" required
+              class="w-full border rounded-lg px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-orange-400"
               placeholder="Contoh: 081234567890">
           </div>
 
           <div>
-            <label class="block text-xs font-semibold text-gray-600 mb-1">
-              Alamat Lengkap Pengiriman
-            </label>
-
-            <textarea id="cust-address" required
-              class="w-full border border-orange-200 rounded-lg px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-orange-400"
-              rows="2"
-              placeholder="Jalan, Nomor Rumah, Kelurahan, Kecamatan, Kota"></textarea>
+            <label class="block text-xs font-semibold text-gray-600 mb-1">Alamat Lengkap Pengiriman</label>
+            <textarea id="cust-address" required rows="2"
+              class="w-full border rounded-lg px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-orange-400"
+              placeholder="Jalan, kelurahan, kecamatan, kota"></textarea>
           </div>
 
-          <button type="submit" id="btn-submit"
-            class="w-full bg-green-600 text-white font-bold py-3 rounded-xl hover:bg-green-700 transition shadow-md">
+          <button id="btn-submit" type="submit"
+            class="w-full bg-green-600 hover:bg-green-700 text-white font-bold py-3 rounded-xl">
             Beli Sekarang via WhatsApp 📲
           </button>
-
         </form>
       </div>
     </div>
   </div>
 
-  <!-- JAVASCRIPT -->
-  <script>
+  <a href="https://wa.me/6287712764920" target="_blank" rel="noopener"
+    aria-label="Chat WhatsApp"
+    class="fixed bottom-5 right-5 z-20 w-14 h-14 rounded-full bg-green-500 hover:bg-green-600 text-white text-3xl flex items-center justify-center shadow-xl">
+    ☎
+  </a>
 
-    // KONFIGURASI TOKO
-    const API_URL = "https://script.google.com/macros/s/AKfycbzEG2VqTHRbOxLb1mnCMYjQJVlo9QAgwjUKMLNrUj97sAFzxFVprhSoyQnHOrN59mI/exec";
+<script>
+  // URL GOOGLE APPS SCRIPT
+  const API_URL = "https://script.google.com/macros/s/AKfycbzEG2VqTHRbOxLb1mnCMYjQJVlo9QAgwjUKMLNrUj97sAFzxFVprhSoyQnHOrN59mI/exec";
 
-    // Nomor WhatsApp Admin
-    const WA_ADMIN = "6287712764920";
+  // NOMOR WHATSAPP ADMIN
+  const WA_ADMIN = "6287712764920";
 
-    let products = [];
-    let cart = [];
+  let products = [];
+  let cart = [];
 
-    // FORMAT RUPIAH
-    function formatRupiah(number) {
-      return "Rp " + Number(number || 0).toLocaleString("id-ID");
-    }
+  // DATA CADANGAN PRODUK
+  const sampleProducts = [
+    {id:1,nama:"Indomie Mi Goreng Original",kategori:"Goreng",harga:3500,stok:120,deskripsi:"Mi goreng original dengan rasa gurih."},
+    {id:2,nama:"Indomie Ayam Bawang",kategori:"Kuah",harga:3000,stok:85,deskripsi:"Mi kuah dengan kaldu ayam bawang."},
+    {id:3,nama:"Indomie Soto Mie",kategori:"Kuah",harga:3000,stok:90,deskripsi:"Rasa soto yang segar dan nikmat."},
+    {id:4,nama:"Indomie Rendang",kategori:"Goreng",harga:3500,stok:75,deskripsi:"Mi goreng dengan bumbu rendang."},
+    {id:5,nama:"Indomie Aceh",kategori:"Goreng",harga:3500,stok:60,deskripsi:"Mi goreng cita rasa khas Aceh."},
+    {id:6,nama:"Mie Sedaap Goreng",kategori:"Goreng",harga:3500,stok:100,deskripsi:"Mi goreng dengan bawang renyah."},
+    {id:7,nama:"Mie Sedaap Korean Spicy Chicken",kategori:"Pedas",harga:4000,stok:70,deskripsi:"Rasa pedas ayam ala Korea."},
+    {id:8,nama:"Mie Sedaap Soto",kategori:"Kuah",harga:3000,stok:80,deskripsi:"Mi kuah rasa soto."},
+    {id:9,nama:"Mie Sedaap Kari Spesial",kategori:"Kuah",harga:3000,stok:65,deskripsi:"Kuah kari dengan aroma rempah."},
+    {id:10,nama:"Supermi Ayam Bawang",kategori:"Kuah",harga:3000,stok:55,deskripsi:"Mi kuah rasa ayam bawang."},
+    {id:11,nama:"Supermi Sedaaap Ayam Bawang",kategori:"Kuah",harga:3000,stok:50,deskripsi:"Mi kuah gurih rasa ayam bawang."},
+    {id:12,nama:"Sarimi Isi 2 Ayam Kecap",kategori:"Goreng",harga:4000,stok:90,deskripsi:"Mi goreng isi dua rasa ayam kecap."},
+    {id:13,nama:"Sarimi Soto Koya",kategori:"Kuah",harga:3000,stok:70,deskripsi:"Mi soto dengan taburan koya."},
+    {id:14,nama:"Lemonilo Mie Goreng",kategori:"Sehat",harga:6000,stok:45,deskripsi:"Mi goreng pilihan dengan rasa nikmat."},
+    {id:15,nama:"Lemonilo Mie Kuah Ayam Bawang",kategori:"Sehat",harga:6000,stok:40,deskripsi:"Mi kuah ayam bawang."},
+    {id:16,nama:"Gaga 1000 Extra Pedas",kategori:"Pedas",harga:3500,stok:60,deskripsi:"Mi dengan sensasi pedas ekstra."},
+    {id:17,nama:"Gaga 1000 Soto",kategori:"Kuah",harga:3500,stok:55,deskripsi:"Mi kuah rasa soto."},
+    {id:18,nama:"Nissin Gekikara Ramen",kategori:"Pedas",harga:8000,stok:35,deskripsi:"Ramen dengan sensasi pedas."},
+    {id:19,nama:"Nongshim Shin Ramyun",kategori:"Korea",harga:15000,stok:25,deskripsi:"Mi Korea dengan kuah pedas gurih."},
+    {id:20,nama:"Samyang Buldak Hot Chicken",kategori:"Korea",harga:18000,stok:30,deskripsi:"Mi Korea rasa ayam pedas."}
+  ];
 
-    // DATA CADANGAN 20 PRODUK
-    const sampleProducts = [
-      {id:1,nama:"Indomie Mi Goreng Original",kategori:"Goreng",harga:3500,stok:120,foto:"",deskripsi:"Mi goreng original dengan rasa gurih."},
-      {id:2,nama:"Indomie Ayam Bawang",kategori:"Kuah",harga:3000,stok:85,foto:"",deskripsi:"Mi kuah dengan kaldu ayam bawang."},
-      {id:3,nama:"Indomie Soto Mie",kategori:"Kuah",harga:3000,stok:90,foto:"",deskripsi:"Rasa soto yang segar dan nikmat."},
-      {id:4,nama:"Indomie Rendang",kategori:"Goreng",harga:3500,stok:75,foto:"",deskripsi:"Mi goreng dengan bumbu rendang."},
-      {id:5,nama:"Indomie Aceh",kategori:"Goreng",harga:3500,stok:60,foto:"",deskripsi:"Mi goreng dengan cita rasa khas Aceh."},
-      {id:6,nama:"Mie Sedaap Goreng",kategori:"Goreng",harga:3500,stok:100,foto:"",deskripsi:"Mi goreng dengan taburan bawang renyah."},
-      {id:7,nama:"Mie Sedaap Korean Spicy Chicken",kategori:"Pedas",harga:4000,stok:70,foto:"",deskripsi:"Sensasi pedas ayam ala Korea."},
-      {id:8,nama:"Mie Sedaap Soto",kategori:"Kuah",harga:3000,stok:80,foto:"",deskripsi:"Mi kuah rasa soto yang lezat."},
-      {id:9,nama:"Mie Sedaap Kari Spesial",kategori:"Kuah",harga:3000,stok:65,foto:"",deskripsi:"Kuah kari dengan aroma rempah."},
-      {id:10,nama:"Supermi Ayam Bawang",kategori:"Kuah",harga:3000,stok:55,foto:"",deskripsi:"Mi kuah rasa ayam bawang."},
-      {id:11,nama:"Supermi Sedaaap Ayam Bawang",kategori:"Kuah",harga:3000,stok:50,foto:"",deskripsi:"Mi kuah gurih rasa ayam bawang."},
-      {id:12,nama:"Sarimi Isi 2 Ayam Kecap",kategori:"Goreng",harga:4000,stok:90,foto:"",deskripsi:"Mi goreng isi dua dengan rasa ayam kecap."},
-      {id:13,nama:"Sarimi Soto Koya",kategori:"Kuah",harga:3000,stok:70,foto:"",deskripsi:"Mi soto dengan taburan koya."},
-      {id:14,nama:"Lemonilo Mie Goreng",kategori:"Sehat",harga:6000,stok:45,foto:"",deskripsi:"Mi goreng pilihan dengan rasa nikmat."},
-      {id:15,nama:"Lemonilo Mie Kuah Ayam Bawang",kategori:"Sehat",harga:6000,stok:40,foto:"",deskripsi:"Mi kuah ayam bawang."},
-      {id:16,nama:"Gaga 1000 Extra Pedas",kategori:"Pedas",harga:3500,stok:60,foto:"",deskripsi:"Mi dengan sensasi pedas ekstra."},
-      {id:17,nama:"Gaga 1000 Soto",kategori:"Kuah",harga:3500,stok:55,foto:"",deskripsi:"Mi kuah dengan rasa soto."},
-      {id:18,nama:"Nissin Gekikara Ramen",kategori:"Pedas",harga:8000,stok:35,foto:"",deskripsi:"Ramen dengan sensasi pedas."},
-      {id:19,nama:"Nongshim Shin Ramyun",kategori:"Korea",harga:15000,stok:25,foto:"",deskripsi:"Mi Korea dengan kuah pedas gurih."},
-      {id:20,nama:"Samyang Buldak Hot Chicken",kategori:"Korea",harga:18000,stok:30,foto:"",deskripsi:"Mi Korea dengan rasa ayam pedas."}
-    ];
+  function rupiah(value) {
+    return "Rp " + Number(value || 0).toLocaleString("id-ID");
+  }
 
-    // MEMUAT PRODUK
-    async function loadProducts() {
-      try {
-        if (!API_URL || API_URL.includes("MASUKKAN_URL")) {
-          products = sampleProducts;
-        } else {
-          const res = await fetch(API_URL);
-          if (!res.ok) throw new Error("Gagal mengambil data");
-          const json = await res.json();
-          products = json.data || [];
-          if (!products.length) products = sampleProducts;
-        }
+  // MEMUAT PRODUK DARI GOOGLE SHEETS
+  async function loadProducts() {
+    const loading = document.getElementById("product-loading");
+    const errorBox = document.getElementById("load-error");
 
-        renderProducts();
+    try {
+      const response = await fetch(API_URL);
 
-      } catch (err) {
-        products = sampleProducts;
-        renderProducts();
-        console.error(err);
-      }
-    }
-
-    // MENAMPILKAN PRODUK
-    function renderProducts() {
-      const grid = document.getElementById("product-grid");
-      const keyword = document.getElementById("search-input").value.toLowerCase();
-      const category = document.getElementById("category-filter").value;
-
-      const filtered = products.filter(p =>
-        String(p.nama || "").toLowerCase().includes(keyword) &&
-        (category === "Semua" || p.kategori === category)
-      );
-
-      grid.innerHTML = "";
-
-      filtered.forEach(p => {
-        const card = document.createElement("div");
-
-        card.className =
-          "bg-white border border-orange-100 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl hover:-translate-y-1 transition flex flex-col";
-
-        const image = document.createElement("div");
-        image.className =
-          "h-48 w-full bg-gradient-to-br from-orange-100 to-yellow-100 flex items-center justify-center text-7xl";
-
-        if (p.foto) {
-          const img = document.createElement("img");
-          img.src = p.foto;
-          img.alt = p.nama;
-          img.className = "h-full w-full object-contain";
-          img.onerror = () => {
-            image.innerHTML = "🍜";
-          };
-          image.appendChild(img);
-        } else {
-          image.textContent = "🍜";
-        }
-
-        const content = document.createElement("div");
-        content.className = "p-5 flex-1 flex flex-col justify-between";
-
-        const details = document.createElement("div");
-
-        const tag = document.createElement("span");
-        tag.className = "text-xs font-semibold bg-orange-100 text-mie-red px-3 py-1 rounded-full";
-        tag.textContent = p.kategori || "Umum";
-
-        const title = document.createElement("h4");
-        title.className = "font-bold text-mie-dark text-lg mt-3";
-        title.textContent = p.nama;
-
-        const desc = document.createElement("p");
-        desc.className = "text-xs text-gray-500 mt-2";
-        desc.textContent = p.deskripsi || "";
-
-        const stock = document.createElement("p");
-        stock.className = "text-xs text-gray-400 mt-2";
-        stock.textContent = "Sisa Stok: " + (p.stok || 0);
-
-        details.append(tag, title, desc, stock);
-
-        const bottom = document.createElement("div");
-        bottom.className = "mt-4 pt-3 border-t border-orange-100 flex items-center justify-between gap-2";
-
-        const price = document.createElement("span");
-        price.className = "font-extrabold text-mie-red text-base";
-        price.textContent = formatRupiah(p.harga);
-
-        const button = document.createElement("button");
-        button.className = "bg-mie-red text-white text-xs font-bold px-3 py-2 rounded-lg hover:bg-red-800 transition";
-        button.textContent = "+ Keranjang";
-        button.onclick = () => addToCart(p.id);
-
-        bottom.append(price, button);
-        content.append(details, bottom);
-        card.append(image, content);
-        grid.appendChild(card);
-      });
-
-      if (filtered.length === 0) {
-        grid.innerHTML = `
-          <div class="col-span-full text-center py-12 text-gray-500">
-            <div class="text-5xl mb-3">🍜</div>
-            <p>Produk mie tidak ditemukan.</p>
-          </div>
-        `;
+      if (!response.ok) {
+        throw new Error("HTTP " + response.status);
       }
 
-      document.getElementById("product-loading").classList.add("hidden");
-      grid.classList.remove("hidden");
-    }
+      const result = await response.json();
+      const rows = Array.isArray(result) ? result : result.data;
 
-    // TAMBAH KE KERANJANG
-    function addToCart(id) {
-      const prod = products.find(p => p.id == id);
-
-      if (!prod) return;
-
-      const exist = cart.find(item => item.id == id);
-
-      if (exist) {
-        if (exist.qty >= Number(prod.stok)) {
-          alert("Stok produk tidak mencukupi!");
-          return;
-        }
-        exist.qty += 1;
-      } else {
-        if (Number(prod.stok) <= 0) {
-          alert("Maaf, stok produk habis!");
-          return;
-        }
-        cart.push({...prod, qty:1});
+      if (!Array.isArray(rows) || rows.length === 0) {
+        throw new Error("Data produk kosong atau format API tidak sesuai.");
       }
 
-      updateCartUI();
+      products = rows.map((p, index) => ({
+        id: p.id ?? index + 1,
+        nama: p.nama ?? p.name ?? "Produk mie",
+        kategori: p.kategori ?? p.category ?? "Umum",
+        harga: Number(p.harga ?? p.price ?? 0),
+        stok: Number(p.stok ?? p.stock ?? 0),
+        foto: p.foto ?? p.gambar ?? p.image ?? "",
+        deskripsi: p.deskripsi ?? p.description ?? ""
+      }));
+
+    } catch (error) {
+      console.error("Gagal memuat Google Sheets:", error);
+      products = sampleProducts;
+      errorBox.textContent =
+        "Katalog sementara ditampilkan karena data Google Sheets belum berhasil dimuat. Periksa URL dan deployment Apps Script.";
+      errorBox.classList.remove("hidden");
     }
 
-    // TAMPILKAN KERANJANG
-    function updateCartUI() {
-      document.getElementById("cart-count").innerText =
-        cart.reduce((acc, i) => acc + i.qty, 0);
+    loading.classList.add("hidden");
+    renderProducts();
+  }
 
-      const container = document.getElementById("cart-items");
-      container.innerHTML = "";
+  // MENAMPILKAN PRODUK DAN FOTO KEMASAN
+  function renderProducts() {
+    const grid = document.getElementById("product-grid");
+    const keyword = document.getElementById("search-input").value.toLowerCase().trim();
+    const category = document.getElementById("category-filter").value;
 
-      let total = 0;
+    const filtered = products.filter(p =>
+      String(p.nama).toLowerCase().includes(keyword) &&
+      (category === "Semua" || p.kategori === category)
+    );
 
-      if (cart.length === 0) {
-        container.innerHTML = `
-          <div class="text-center py-12 text-gray-400">
-            <div class="text-5xl mb-3">🛒</div>
-            <p>Keranjang belanja masih kosong.</p>
-          </div>
-        `;
-      }
+    grid.innerHTML = "";
 
-      cart.forEach((item, idx) => {
-        total += Number(item.harga) * item.qty;
+    filtered.forEach(p => {
+      const card = document.createElement("article");
+      card.className = "product-card bg-white border border-orange-100 rounded-2xl overflow-hidden shadow-sm flex flex-col";
 
-        const row = document.createElement("div");
-        row.className = "flex justify-between items-center bg-orange-50 p-3 rounded-xl text-sm border border-orange-100 gap-3";
+      const imageWrap = document.createElement("div");
+      imageWrap.className = "overflow-hidden";
 
-        const info = document.createElement("div");
-
-        const name = document.createElement("p");
-        name.className = "font-semibold text-mie-dark";
-        name.textContent = item.nama;
-
-        const detail = document.createElement("p");
-        detail.className = "text-xs text-gray-500 mt-1";
-        detail.textContent = formatRupiah(item.harga) + " x " + item.qty;
-
-        info.append(name, detail);
-
-        const remove = document.createElement("button");
-        remove.className = "text-red-500 hover:text-red-700 text-xs font-bold";
-        remove.textContent = "Hapus";
-        remove.onclick = () => {
-          cart.splice(idx, 1);
-          updateCartUI();
+      if (p.foto && /^https?:\/\//i.test(p.foto)) {
+        const img = document.createElement("img");
+        img.src = p.foto;
+        img.alt = "Kemasan " + p.nama;
+        img.className = "package-image";
+        img.loading = "lazy";
+        img.onerror = () => {
+          imageWrap.innerHTML = '<div class="no-photo">🍜</div>';
         };
-
-        row.append(info, remove);
-        container.appendChild(row);
-      });
-
-      document.getElementById("cart-total").innerText = formatRupiah(total);
-    }
-
-    // BUKA / TUTUP KERANJANG
-    function toggleCart() {
-      const modal = document.getElementById("cart-modal");
-      modal.classList.toggle("hidden");
-      modal.classList.toggle("flex");
-    }
-
-    // PROSES CHECKOUT
-    async function handleCheckout(e) {
-      e.preventDefault();
-
-      if (cart.length === 0) {
-        return alert("Keranjang belanja Anda masih kosong!");
+        imageWrap.appendChild(img);
+      } else {
+        imageWrap.innerHTML = '<div class="no-photo">🍜</div>';
       }
 
-      const btn = document.getElementById("btn-submit");
-      btn.innerText = "Menyiapkan Pesanan...";
-      btn.disabled = true;
+      const body = document.createElement("div");
+      body.className = "p-5 flex-1 flex flex-col justify-between";
 
-      const invoiceCode = "INV-" + Date.now().toString().slice(-6);
+      const details = document.createElement("div");
 
-      const payload = {
-        nama: document.getElementById("cust-name").value,
-        whatsapp: document.getElementById("cust-phone").value,
-        alamat: document.getElementById("cust-address").value,
-        items: cart.map(i => ({
-          id: i.id,
-          nama: i.nama,
-          harga: Number(i.harga),
-          qty: i.qty
-        })),
-        total: cart.reduce((acc, i) => acc + (Number(i.harga) * i.qty), 0)
+      const tag = document.createElement("span");
+      tag.className = "text-xs font-semibold bg-orange-50 text-mie-red px-3 py-1 rounded-full";
+      tag.textContent = p.kategori;
+
+      const name = document.createElement("h3");
+      name.className = "font-bold text-mie-dark text-lg mt-3";
+      name.textContent = p.nama;
+
+      const desc = document.createElement("p");
+      desc.className = "text-xs text-gray-500 mt-2";
+      desc.textContent = p.deskripsi;
+
+      const stock = document.createElement("p");
+      stock.className = "text-xs text-gray-400 mt-2";
+      stock.textContent = "Sisa stok: " + p.stok;
+
+      details.append(tag, name, desc, stock);
+
+      const bottom = document.createElement("div");
+      bottom.className = "mt-4 pt-3 border-t border-orange-100 flex items-center justify-between gap-2";
+
+      const price = document.createElement("span");
+      price.className = "font-extrabold text-mie-red";
+      price.textContent = rupiah(p.harga);
+
+      const addButton = document.createElement("button");
+      addButton.className = "bg-mie-red text-white text-xs font-bold px-3 py-2 rounded-lg hover:bg-red-800 transition";
+      addButton.textContent = "+ Keranjang";
+      addButton.disabled = p.stok <= 0;
+      addButton.onclick = () => addToCart(p.id);
+
+      bottom.append(price, addButton);
+      body.append(details, bottom);
+      card.append(imageWrap, body);
+      grid.appendChild(card);
+    });
+
+    if (filtered.length === 0) {
+      grid.innerHTML = '<p class="col-span-full text-center py-12 text-gray-500">Produk mie tidak ditemukan. 🍜</p>';
+    }
+
+    grid.classList.remove("hidden");
+  }
+
+  // TAMBAH PRODUK KE KERANJANG
+  function addToCart(id) {
+    const product = products.find(p => String(p.id) === String(id));
+    if (!product) return;
+
+    const existing = cart.find(item => String(item.id) === String(id));
+
+    if (existing) {
+      if (existing.qty >= product.stok) {
+        return alert("Jumlah sudah mencapai stok tersedia.");
+      }
+      existing.qty++;
+    } else {
+      if (product.stok <= 0) return alert("Maaf, stok produk habis.");
+      cart.push({...product, qty:1});
+    }
+
+    updateCartUI();
+  }
+
+  // TAMPILKAN ISI KERANJANG
+  function updateCartUI() {
+    document.getElementById("cart-count").textContent =
+      cart.reduce((sum, item) => sum + item.qty, 0);
+
+    const container = document.getElementById("cart-items");
+    container.innerHTML = "";
+    let total = 0;
+
+    if (cart.length === 0) {
+      container.innerHTML =
+        '<div class="text-center py-12 text-gray-400"><div class="text-5xl mb-3">🛒</div>Keranjang belanja masih kosong.</div>';
+    }
+
+    cart.forEach((item, index) => {
+      total += item.harga * item.qty;
+
+      const row = document.createElement("div");
+      row.className = "flex justify-between items-center bg-orange-50 border border-orange-100 p-3 rounded-xl gap-3";
+
+      const info = document.createElement("div");
+
+      const name = document.createElement("p");
+      name.className = "font-semibold text-sm";
+      name.textContent = item.nama;
+
+      const detail = document.createElement("p");
+      detail.className = "text-xs text-gray-500 mt-1";
+      detail.textContent = rupiah(item.harga) + " × " + item.qty;
+
+      info.append(name, detail);
+
+      const remove = document.createElement("button");
+      remove.className = "text-red-500 hover:text-red-700 text-xs font-bold";
+      remove.textContent = "Hapus";
+      remove.onclick = () => {
+        cart.splice(index, 1);
+        updateCartUI();
       };
 
-      try {
+      row.append(info, remove);
+      container.appendChild(row);
+    });
 
-        // SIMPAN KE GOOGLE SHEETS JIKA API SUDAH DIPASANG
-        if (API_URL && !API_URL.includes("MASUKKAN_URL")) {
-          fetch(API_URL, {
-            method: "POST",
-            mode: "no-cors",
-            headers: {"Content-Type":"text/plain"},
-            body: JSON.stringify(payload)
-          }).catch(err => console.error("Gagal menyimpan pesanan:", err));
-        }
+    document.getElementById("cart-total").textContent = rupiah(total);
+  }
 
-        // FORMAT PESAN WHATSAPP
-        let textWA = `Halo ZihanJualMiee! Saya ingin memesan:%0A%0A`;
+  // BUKA / TUTUP KERANJANG
+  function toggleCart() {
+    const modal = document.getElementById("cart-modal");
+    modal.classList.toggle("hidden");
+    modal.classList.toggle("flex");
+  }
 
-        textWA += `🧾 *Invoice: ${invoiceCode}*%0A`;
-        textWA += `👤 *Nama: ${payload.nama}*%0A`;
-        textWA += `📱 *No. WA: ${payload.whatsapp}*%0A`;
-        textWA += `📍 *Alamat: ${payload.alamat}*%0A%0A`;
+  // CHECKOUT DAN KIRIM PESANAN
+  function handleCheckout(event) {
+    event.preventDefault();
 
-        textWA += `🍜 *Daftar Belanja:*%0A`;
-
-        payload.items.forEach(i => {
-          textWA += `• ${i.nama} (${i.qty}x) = ${formatRupiah(i.harga * i.qty)}%0A`;
-        });
-
-        textWA += `%0A💰 *Total Pembayaran: ${formatRupiah(payload.total)}*%0A%0A`;
-        textWA += `Terima kasih!`;
-
-        window.open(
-          `https://wa.me/${WA_ADMIN}?text=${encodeURIComponent(decodeURIComponent(textWA))}`,
-          "_blank"
-        );
-
-        cart = [];
-        updateCartUI();
-        toggleCart();
-        e.target.reset();
-
-      } catch (err) {
-        alert("Gagal memproses pesanan. Silakan coba kembali.");
-        console.error(err);
-      } finally {
-        btn.innerText = "Beli Sekarang via WhatsApp 📲";
-        btn.disabled = false;
-      }
+    if (cart.length === 0) {
+      return alert("Keranjang belanja masih kosong.");
     }
 
-    // JALANKAN WEBSITE
-    loadProducts();
-    updateCartUI();
+    const payload = {
+      nama: document.getElementById("cust-name").value.trim(),
+      whatsapp: document.getElementById("cust-phone").value.trim(),
+      alamat: document.getElementById("cust-address").value.trim(),
+      items: cart.map(item => ({
+        id: item.id,
+        nama: item.nama,
+        harga: item.harga,
+        qty: item.qty
+      })),
+      total: cart.reduce((sum, item) => sum + item.harga * item.qty, 0)
+    };
 
-  </script>
+    const invoice = "INV-" + Date.now().toString().slice(-6);
+
+    let message = "Halo ZihanJualMiee, saya ingin memesan:\n\n";
+    message += "🧾 Invoice: " + invoice + "\n";
+    message += "👤 Nama: " + payload.nama + "\n";
+    message += "📱 WhatsApp: " + payload.whatsapp + "\n";
+    message += "📍 Alamat: " + payload.alamat + "\n\n";
+    message += "🍜 Daftar pesanan:\n";
+
+    payload.items.forEach(item => {
+      message += "• " + item.nama + " (" + item.qty + "x) = " +
+        rupiah(item.harga * item.qty) + "\n";
+    });
+
+    message += "\n💰 Total: " + rupiah(payload.total);
+    message += "\n\nMohon konfirmasi pesanan saya. Terima kasih!";
+
+    // SIMPAN PESANAN KE GOOGLE SHEETS
+    fetch(API_URL, {
+      method: "POST",
+      mode: "no-cors",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(payload)
+    }).catch(error => console.error("Pengiriman ke Sheets gagal:", error));
+
+    // KIRIM DETAIL PESANAN KE WHATSAPP ADMIN
+    window.open(
+      "https://wa.me/" + WA_ADMIN + "?text=" + encodeURIComponent(message),
+      "_blank"
+    );
+
+    cart = [];
+    updateCartUI();
+    toggleCart();
+    document.getElementById("checkout-form").reset();
+  }
+
+  updateCartUI();
+  loadProducts();
+</script>
 
 </body>
 </html>
